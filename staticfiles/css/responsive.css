@@ -1,0 +1,129 @@
+/* ===================================================
+   MAUSAM – Responsive Styles
+   =================================================== */
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .two-col { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr 1fr; }
+}
+
+/* Tablet portrait / large mobile */
+@media (max-width: 860px) {
+  :root {
+    --sidebar-w: 0px;
+    --topbar-h: 56px;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "topbar"
+      "main";
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 240px;
+    z-index: 200;
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  .topbar { margin-left: 0; padding: 0 16px; }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px 16px 80px; /* bottom padding for mobile nav */
+  }
+
+  .mobile-nav { display: block; }
+
+  .weather-hero { padding: 24px 20px; }
+  .hero-temp { font-size: 4rem; }
+
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  .day-row {
+    grid-template-columns: 90px 1fr 36px 28px 70px;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .insights-grid { grid-template-columns: 1fr; }
+
+  .forecast-summary { grid-template-columns: 1fr; }
+
+  .three-col { grid-template-columns: 1fr; }
+
+  .location-delete { opacity: 1; }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+  .hero-temp { font-size: 3.5rem; }
+  .hero-temp-row { gap: 14px; }
+  .hero-temp-unit { font-size: 2rem; }
+
+  .hero-top { flex-direction: column; gap: 12px; }
+  .hero-condition-icon { order: -1; }
+
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .metric-card { padding: 14px 12px; }
+  .metric-value { font-size: 1.25rem; }
+
+  .topbar-search { max-width: 200px; }
+  .location-indicator { display: none; }
+
+  .hour-card { min-width: 68px; padding: 12px 8px; }
+
+  .auth-card { padding: 28px 20px; }
+  .auth-card .auth-title { font-size: 1.25rem; }
+
+  .day-row {
+    grid-template-columns: 70px 1fr 28px;
+    gap: 6px;
+  }
+  .day-desc { display: none; }
+  .day-pop  { display: none; }
+
+  .settings-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  .locations-grid { grid-template-columns: 1fr; }
+
+  .setup-card { padding: 32px 20px; margin: 40px auto; }
+
+  .toast-container { left: 16px; right: 16px; bottom: 70px; }
+  .toast { min-width: auto; }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .main-content { padding: 14px 12px 70px; }
+  .hero-temp { font-size: 3rem; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+
+/* Large screens: wider content area */
+@media (min-width: 1400px) {
+  .main-content { max-width: 1200px; }
+}
+
+/* Touch: remove hover-only transitions */
+@media (hover: none) {
+  .metric-card:hover { transform: none; box-shadow: none; }
+  .location-card:hover { transform: none; }
+}
+
+/* Overlay for mobile sidebar */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 150;
+}
+.sidebar-overlay.open { display: block; }
